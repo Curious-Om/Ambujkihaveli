@@ -1,9 +1,37 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.AmbujKiHaveli" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!--
+        themes.xml - Dark horror theme for the game.
+
+        Uses Material3 Dark theme as the base, with blood-red accent colors
+        and pitch-black backgrounds to create a horror atmosphere.
+    -->
+    <style name="Base.Theme.AmbujKiHaveli" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Primary color: Blood red -->
+        <item name="colorPrimary">@color/blood_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/choice_bg</item>
+        <item name="colorSecondary">@color/dark_red</item>
+
+        <!-- Dark backgrounds -->
+        <item name="android:windowBackground">@color/haveli_bg</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+
+        <!-- Keep screen on during gameplay (no timeout) -->
+        <item name="android:keepScreenOn">true</item>
     </style>
 
     <style name="Theme.AmbujKiHaveli" parent="Base.Theme.AmbujKiHaveli" />
+
+    <!-- Dark-themed AlertDialog for inventory popup -->
+    <style name="HorrorDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:background">@color/dialog_bg</item>
+        <item name="android:textColor">@color/haveli_text</item>
+        <item name="android:windowTitleStyle">@style/HorrorDialogTitle</item>
+    </style>
+
+    <style name="HorrorDialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">@color/blood_red</item>
+        <item name="android:textSize">18sp</item>
+    </style>
 </resources>

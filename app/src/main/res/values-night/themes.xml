@@ -1,7 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.AmbujKiHaveli" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!--
+        themes.xml (night) - Night mode uses the same dark horror theme.
+        Since our game is ALWAYS dark-themed, both day and night variants
+        are identical.
+    -->
+    <style name="Base.Theme.AmbujKiHaveli" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/blood_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/choice_bg</item>
+        <item name="colorSecondary">@color/dark_red</item>
+        <item name="android:windowBackground">@color/haveli_bg</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+        <item name="android:keepScreenOn">true</item>
     </style>
 </resources>

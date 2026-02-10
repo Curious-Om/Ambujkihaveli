@@ -1,19 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+    activity_main.xml - The game's main (and only) layout.
+
+    STRUCTURE:
+    ┌─────────────────────────────┐
+    │  TOP BAR                    │  ← Title + Inventory + Sound
+    │  ─────────────────────────  │
+    │                             │
+    │  STORY TEXT (scrollable)    │  ← Main story content
+    │                             │
+    │                             │
+    │  ─────────────────────────  │
+    │  CHOICE BUTTONS             │  ← Player options (dynamic)
+    └─────────────────────────────┘
+
+    DESIGN: Dark horror theme with blood-red accents on pitch-black background.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0A0A0A"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- ===== TOP BAR: Title + Inventory Button + Sound Toggle ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:background="#111111">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Game title in Hindi (Ambuj ki Haveli) -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="अंबुज की हवेली"
+            android:textColor="#CC0000"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:letterSpacing="0.05" />
+
+        <!-- Inventory button: shows 🎒 + item count -->
+        <Button
+            android:id="@+id/inventoryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="🎒 0"
+            android:textSize="13sp"
+            android:backgroundTint="#1A1A1A"
+            android:textColor="#888888"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="14dp" />
+
+        <!-- Sound toggle button: 🔇 (off) / 🔊 (on) -->
+        <Button
+            android:id="@+id/soundButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="🔇"
+            android:textSize="16sp"
+            android:backgroundTint="#1A1A1A"
+            android:textColor="#888888"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="12dp"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+    <!-- Thin blood-red divider line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#330000" />
+
+    <!-- ===== STORY TEXT AREA (scrollable) ===== -->
+    <!-- This is where the story text appears with typewriter effect -->
+    <ScrollView
+        android:id="@+id/storyScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="20dp"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <TextView
+            android:id="@+id/storyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#CCCCCC"
+            android:textSize="16sp"
+            android:lineSpacingExtra="6dp"
+            android:fontFamily="serif" />
+
+    </ScrollView>
+
+    <!-- Thin blood-red divider line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#330000" />
+
+    <!-- ===== CHOICE BUTTONS AREA ===== -->
+    <!-- Buttons are added dynamically by MainActivity -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/choicesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="#0D0D0D" />
+
+    </ScrollView>
+
+</LinearLayout>
